@@ -1,0 +1,50 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #252b25; background: #f5f3ec; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, select { font: inherit; }
+button { cursor: pointer; }
+a { color: #315642; text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid #956018; outline-offset: 3px; }
+.masthead { display: flex; justify-content: space-between; align-items: end; gap: 1rem; max-width: 1440px; margin: auto; padding: 2rem clamp(1rem, 4vw, 4rem) 1.5rem; }
+.location { margin: 0 0 .35rem; color: #4d6153; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
+main { max-width: 1440px; margin: auto; padding: 0 clamp(1rem, 4vw, 4rem) 2rem; display: grid; grid-template-columns: minmax(280px, .85fr) minmax(0, 1.3fr); gap: 1rem; align-items: start; }
+.map-card, .gallery { background: #fff; border: 1px solid #e2e5dd; border-radius: 1rem; padding: clamp(.8rem, 2vw, 1.4rem); min-width: 0; }
+.floors { display: flex; flex-wrap: wrap; gap: .35rem; margin: .8rem 0; }
+.floors button { border: 1px solid #d7ded2; border-radius: 999px; background: #f4f6f0; color: #263a2e; padding: .48rem .75rem; }
+.floors button[aria-pressed="true"] { background: #315642; color: white; }
+.plan { position: relative; width: fit-content; max-width: 100%; margin: auto; }
+.plan img { display: block; width: auto; height: auto; max-width: 100%; max-height: 61vh; max-height: 61svh; }
+#markers { position: absolute; inset: 0; }
+.marker { position: absolute; transform: translate(-50%, -50%); border: 0; background: transparent; width: 30px; height: 30px; border-radius: 50%; padding: 5px; }
+.marker::before { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: #37634a; border: 2px solid white; box-shadow: 0 1px 4px #0007; }
+.marker:hover::before, .marker[aria-pressed="true"]::before { background: #a75525; box-shadow: 0 0 0 3px #eac8b0, 0 1px 4px #0007; }
+.room-picker { margin-top: .6rem; display: grid; gap: .3rem; }
+.room-picker label, .full-plan, #counter, #match-note { font-size: .9rem; }
+.room-picker select { width: 100%; border: 1px solid #d7ded2; border-radius: .45rem; padding: .55rem; background: #f7f8f4; color: inherit; }
+.full-plan { display: inline-block; margin-top: .65rem; }
+.gallery-header { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+#counter { flex-shrink: 0; color: #4d6153; }
+#match-note { color: #6c5746; }
+.stage { background: #edf0e9; position: relative; overflow: hidden; border-radius: .65rem; }
+#enlarge { display: block; background: transparent; border: 0; width: 100%; padding: 0; cursor: zoom-in; }
+#photo { display: block; width: 100%; aspect-ratio: 3/2; object-fit: contain; }
+.arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border: 0; background: #172b22e8; color: white; border-radius: 50%; font-size: 1.8rem; line-height: 1; }
+.previous { left: .55rem; }
+.next { right: .55rem; }
+.thumbnails { display: flex; flex-wrap: wrap; gap: .4rem; }
+.thumbnails button { margin-top: .65rem; border: 2px solid transparent; border-radius: .45rem; background: none; padding: 2px; }
+.thumbnails button[aria-pressed="true"] { border-color: #315642; }
+.thumbnails img { display: block; width: 60px; height: 42px; object-fit: cover; border-radius: .25rem; }
+dialog { max-width: 96vw; border: 0; border-radius: .8rem; background: #fff; padding: .6rem; }
+dialog::backdrop { background: #121a16db; }
+dialog img { display: block; max-width: 90vw; max-height: 82vh; object-fit: contain; }
+dialog button { display: block; margin: 0 0 .4rem auto; border: 1px solid #d7ded2; background: #f4f6f0; padding: .35rem .65rem; border-radius: .4rem; }
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; }
+  .masthead { align-items: start; flex-direction: column; gap: .55rem; padding-top: 1.2rem; }
+  .plan img { max-height: 54svh; }
+}

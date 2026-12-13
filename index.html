@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2106 Windsor Street | Home Tour</title>
+<link rel="stylesheet" href="style.css">
+<script src="rooms.js" defer></script>
+<script src="tour.js" defer></script>
+</head>
+<body>
+<header class="masthead"><div>
+  <p class="location">Murfreesboro, Tennessee</p>
+  <h1>2106 Windsor Street</h1>
+</div><a href="#front">Exterior photos ↗</a></header>
+<main>
+  <section class="map-card" aria-labelledby="plan-title">
+    <div class="map-header">
+      <h2 id="plan-title">Explore the floor plan</h2>
+      <div id="floors" class="floors" aria-label="Tour areas"></div>
+    </div>
+    <div id="plan" class="plan"><img id="plan-image" alt=""><div id="markers"></div></div>
+    <div id="outdoor-areas" class="floors" role="group" aria-label="Outdoor areas" hidden></div>
+    <div id="room-picker" class="room-picker"><label for="rooms">Room or area</label><select id="rooms"></select></div>
+    <a class="full-plan" href="assets/42-floor-plan.jpg" target="_blank" rel="noopener">Open full floor plan ↗</a>
+  </section>
+  <section class="gallery" aria-labelledby="room-title">
+    <div class="gallery-header"><h2 id="room-title"></h2><span id="counter" aria-live="polite"></span></div>
+    <p id="match-note" hidden>Photo placement on the floor plan is approximate.</p>
+    <div id="stage" class="stage">
+      <button id="enlarge" type="button" aria-label="Enlarge selected photo"><img id="photo" alt=""></button>
+      <button class="arrow previous" id="previous" type="button" aria-label="Previous photo">‹</button>
+      <button class="arrow next" id="next" type="button" aria-label="Next photo">›</button>
+    </div>
+    <p id="empty" hidden>The listing has no photo of this room.</p>
+    <div id="thumbnails" class="thumbnails" aria-label="Room photos"></div>
+  </section>
+</main>
+<dialog id="lightbox" aria-label="Enlarged room photo">
+  <button id="close" type="button" autofocus>Close ×</button>
+  <img id="large-photo" alt="">
+</dialog>
+</body>
+</html>
