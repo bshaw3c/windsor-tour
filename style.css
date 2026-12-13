@@ -48,3 +48,23 @@ dialog button { display: block; margin: 0 0 .4rem auto; border: 1px solid #d7ded
   .masthead { align-items: start; flex-direction: column; gap: .55rem; padding-top: 1.2rem; }
   .plan img { max-height: 54svh; }
 }
+dialog {
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow: hidden;
+}
+
+dialog img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2.7rem);
+  max-height: calc(100vh - 4.9rem);
+  max-height: calc(100dvh - 4.9rem);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+dialog button {
+  height: 2.4rem;
+}
