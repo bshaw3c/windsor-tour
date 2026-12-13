@@ -75,3 +75,8 @@ dialog button { display: block; margin: 0 0 .4rem auto; border: 1px solid #d7ded
   max-height: none;
   object-fit: contain;
 }
+#outdoor-areas {
+  border-top: 1px solid #d7ded2;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
