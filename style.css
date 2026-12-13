@@ -48,23 +48,30 @@ dialog button { display: block; margin: 0 0 .4rem auto; border: 1px solid #d7ded
   .masthead { align-items: start; flex-direction: column; gap: .55rem; padding-top: 1.2rem; }
   .plan img { max-height: 54svh; }
 }
-dialog {
-  max-width: calc(100vw - 1.5rem);
-  max-height: calc(100vh - 1.5rem);
-  max-height: calc(100dvh - 1.5rem);
+#lightbox[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 1000px);
+  height: calc(100vh - 1rem);
+  height: calc(100dvh - 1rem);
+  max-height: none;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .4rem;
   overflow: hidden;
 }
 
-dialog img {
-  width: auto;
-  height: auto;
-  max-width: calc(100vw - 2.7rem);
-  max-height: calc(100vh - 4.9rem);
-  max-height: calc(100dvh - 4.9rem);
-  margin-inline: auto;
-  object-fit: contain;
+#lightbox #close {
+  justify-self: end;
+  margin: 0;
 }
 
-dialog button {
-  height: 2.4rem;
+#lightbox #large-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
 }
