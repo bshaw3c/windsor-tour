@@ -57,7 +57,7 @@ dialog button { display: block; margin: 0 0 .4rem auto; border: 1px solid #d7ded
   height: calc(100dvh - 1rem);
   max-height: none;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: .4rem;
   overflow: hidden;
 }
@@ -80,3 +80,13 @@ dialog button { display: block; margin: 0 0 .4rem auto; border: 1px solid #d7ded
   margin-top: 1rem;
   padding-top: 1rem;
 }
+
+#lightbox button { min-height: 44px; }
+.lightbox-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.lightbox-controls button { margin: 0; }
+#lightbox-counter { white-space: nowrap; font-size: .875rem; }

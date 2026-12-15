@@ -1,7 +1,7 @@
 const elements = Object.fromEntries(
   ['floors', 'plan', 'plan-image', 'markers', 'room-picker', 'outdoor-areas', 'rooms', 'room-title', 'counter', 'match-note',
    'stage', 'photo', 'previous', 'next', 'empty', 'thumbnails', 'enlarge', 'lightbox',
-   'close', 'large-photo'].map(id => [id, document.getElementById(id)])
+   'close', 'large-photo', 'lightbox-controls', 'lightbox-previous', 'lightbox-next', 'lightbox-counter'].map(id => [id, document.getElementById(id)])
 );
 let selectedRoom;
 let photoIndex = 0;
@@ -106,6 +106,10 @@ function renderPhoto(index) {
   const number = selectedRoom.photos[photoIndex];
   elements.photo.src = photoPath(number);
   elements.photo.alt = photoNames[number - 1].replaceAll('-', ' ');
+  elements['large-photo'].src = elements.photo.src;
+  elements['large-photo'].alt = elements.photo.alt;
+  elements['lightbox-counter'].textContent = elements.counter.textContent;
+  elements['lightbox-controls'].hidden = count < 2;
   Array.from(elements.thumbnails.children).forEach((thumbnail, position) => {
     thumbnail.setAttribute('aria-pressed', String(position === photoIndex));
   });
@@ -114,11 +118,9 @@ function renderPhoto(index) {
 elements.rooms.addEventListener('change', () => chooseRoom(rooms.find(room => room.id === elements.rooms.value)));
 elements.previous.addEventListener('click', () => renderPhoto(photoIndex - 1));
 elements.next.addEventListener('click', () => renderPhoto(photoIndex + 1));
-elements.enlarge.addEventListener('click', () => {
-  elements['large-photo'].src = elements.photo.src;
-  elements['large-photo'].alt = elements.photo.alt;
-  elements.lightbox.showModal();
-});
+elements.enlarge.addEventListener('click', () => elements.lightbox.showModal());
+elements['lightbox-previous'].addEventListener('click', () => renderPhoto(photoIndex - 1));
+elements['lightbox-next'].addEventListener('click', () => renderPhoto(photoIndex + 1));
 elements.close.addEventListener('click', () => elements.lightbox.close());
 window.addEventListener('hashchange', () => {
   if (elements.lightbox.open) elements.lightbox.close();
