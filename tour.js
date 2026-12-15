@@ -106,6 +106,7 @@ function renderPhoto(index) {
   const number = selectedRoom.photos[photoIndex];
   elements.photo.src = photoPath(number);
   elements.photo.alt = photoNames[number - 1].replaceAll('-', ' ');
+  if (photoNames[number - 1].endsWith('-mockup')) elements.counter.textContent += ' · Mockup';
   elements['large-photo'].src = elements.photo.src;
   elements['large-photo'].alt = elements.photo.alt;
   elements['lightbox-counter'].textContent = elements.counter.textContent;
