@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Windsor Street | Property plot drawings</title>
+<style>body{max-width:940px;margin:4% auto;padding:0 16px;color:#153445;font:16px/1.5 system-ui}h1,h2{font-family:Georgia;margin:12px 0}small,a{color:#176a65}button{background:#155961;color:white;border:none;border-radius:6px;padding:11px;margin:3px;cursor:pointer}svg{background:#f1f5f4;width:100%;display:block}text{text-anchor:middle;fill:#163746;font-weight:600;pointer-events:none}path{stroke:#31515b;stroke-width:1.4;cursor:pointer}path:hover,path:focus{fill:#ffd889}#info{padding:14px;background:#fff1d4}td,th{padding:9px;border-bottom:1px solid #ccd9da;text-align:left;vertical-align:top}table{border-collapse:collapse;font-size:14px}section{overflow:auto}p{max-width:80ch}</style>
+<a href="index.html">Back to home tour</a>
+<h1>Windsor Street property plots</h1>
+<button type="button" onclick="draw(false)">Current lots</button>
+<button type="button" onclick="draw(true)">Before the 2017 split</button>
+<p id="statusText"></p><svg id="map" viewBox="0 0 900 580" aria-label="Windsor Street parcel sketch"></svg><div id="info"></div>
+<p>Approximate parcel sketches for comparison. Opposite lots are drawn independently. Use the recorded plat or a survey for exact boundaries.</p>
+<script>
+const data = [[2103,'89',135,160.9],[2107,'1',135,161.8],[2111,'2',135,162],[2115,'3',152.32,162],[2102,'87',250,160],[2106,'4B',94.07,159.63],[2110,'4A',174.71,159.21]];
+const map = document.getElementById('map');
+const info = document.getElementById('info');
+const statusText = document.getElementById('statusText');
+let version = 0;
+function el(tag,props,t=''){let e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let k in props)e.setAttribute(k,props[k]);e.textContent=t;map.append(e);return e}
+function label(x,y,t,size=18){el('text',{x,y,'font-size':size},t)}
+function parcel(d,focus,t){let e=el('path',{d,fill:focus?'#8bd7c3':'#dce8eb',tabindex:0,'aria-label':t,'fill-rule':'evenodd'});e.onclick=e.onfocus=()=>info.textContent=t}
+function draw(old){version++;map.replaceChildren();statusText.textContent=old?'Reconstruction · Original Lot 4 before subdivision':'Current assessment layout · 4B highlighted';info.textContent=old?'Lot 4 combined the land now at 2106 and 2110. The estimated frontage sums the two current widths.':'2106 Windsor · Lot 4B · 090G-E-029.01-000 · Select any lot for details.'
+label(450,297,'W I N D S O R   S T R E E T')
+for(let side of [0,1]){let x=28,y=side?330:15;let list=side?data.slice(4):data.slice(0,4);if(side&&old)list=[data[4],['Original lot','4 / earlier layout',268.78,159]]
+for(let [n,l,a,b] of list){let width=a*1.49,h=b*1.45;parcel('M'+x+' '+y+'h'+width+'v'+h+'h-'+width+'Z',n==2106||n=='Original lot',[n,l].join(' · '));let mid=x+width/2;label(mid,y+90,n,22);label(mid,y+121,'Lot '+l.split(' /')[0]);label(mid,y+155,(n=='Original lot'?'≈ ':'')+a+' ft',16);x+=width}}}
+draw(false)
+
+</script>
+</html>
