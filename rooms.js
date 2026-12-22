@@ -29,7 +29,7 @@ const rooms = [
   { id: 'second-hall-bath', name: 'Upstairs Hall Bath', floor: 'second', point: [52, 40], photos: [29, 30, 85, 86], tentative: true },
   { id: 'second-side-bath', name: 'Upstairs Side Bath', floor: 'second', point: [92, 65], photos: [28, 43], tentative: true },
   { id: 'front', name: 'Front Exterior & Entry', floor: 'outside', photos: [1, 2, 3] },
-  { id: 'porch', name: 'Covered Back Porch', floor: 'outside', photos: [37, 38, 84] },
+  { id: 'porch', name: 'Covered Back Porch', floor: 'outside', photos: [37, 38] },
   { id: 'yard', name: 'Backyard', floor: 'outside', photos: [39, 40, 41] }
 ];
 
