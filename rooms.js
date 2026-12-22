@@ -8,7 +8,7 @@ const floors = [
 // Listing numbers are preserved in the image filenames.
 const rooms = [
   { id: 'living', name: 'Living Room', floor: 'first', point: [22, 44], photos: [6, 10, 11] },
-  { id: 'kitchen', name: 'Kitchen', floor: 'first', point: [52, 45], photos: [5, 7, 8, 9] },
+  { id: 'kitchen', name: 'Kitchen', floor: 'first', point: [52, 45], photos: [5, 7, 8, 9, 81, 82, 83] },
   { id: 'dining', name: 'Dining Area', floor: 'first', point: [52, 21], photos: [12] },
   { id: 'primary', name: 'Primary Bedroom', floor: 'first', point: [81, 19], photos: [13, 14, 54, 55, 65, 66] },
   { id: 'primary-bath', name: 'Primary Bath', floor: 'first', point: [85, 39], photos: [15, 16, 17, 18, 56, 57] },
@@ -17,19 +17,19 @@ const rooms = [
   { id: 'laundry', name: 'Laundry', floor: 'first', point: [46, 65], photos: [21] },
   { id: 'foyer', name: 'Foyer', floor: 'first', point: [34, 70], photos: [4] },
   { id: 'mudroom', name: 'Garage Entry & Hall', floor: 'first', point: [46, 77], photos: [20], tentative: true },
-  { id: 'first-side-bedroom', name: 'Side Bedroom', floor: 'first', point: [16, 59], photos: [23, 51, 52, 53, 70], description: 'Narrow downstairs bedroom with wood floors.' },
+  { id: 'first-side-bedroom', name: 'Side Bedroom', floor: 'first', point: [16, 59], photos: [23, 51, 52, 53, 80, 70], description: 'Narrow downstairs bedroom with wood floors.' },
   { id: 'first-front-bedroom', name: 'Front Bedroom', floor: 'first', point: [17, 90], photos: [27], tentative: true },
   { id: 'first-bath', name: 'First-floor Hall Bath', floor: 'first', point: [13, 70], photos: [31], tentative: true },
   { id: 'garage', name: 'Garage', floor: 'first', point: [75, 75], photos: [49, 50] },
-  { id: 'bonus', name: 'Bonus Room & Wet Bar', floor: 'second', point: [21, 39], photos: [32, 33, 34, 36] },
-  { id: 'storage', name: 'Walk-out Storage', floor: 'second', point: [52, 25], photos: [35], tentative: true },
+  { id: 'bonus', name: 'Bonus Room & Wet Bar', floor: 'second', point: [21, 39], photos: [32, 33, 34, 36, 76, 77, 78] },
+  { id: 'storage', name: 'Walk-out Storage', floor: 'second', point: [52, 25], photos: [35, 79], tentative: true },
   { id: 'second-left-bedroom', name: 'Upstairs Bedroom · Left on Plan', floor: 'second', point: [40, 75], photos: [24, 46, 45, 63, 68], tentative: true },
   { id: 'second-right-bedroom', name: 'Upstairs Bedroom · Right on Plan', floor: 'second', point: [85, 40], photos: [25, 44, 67] },
   { id: 'second-lower-bedroom', name: 'Upstairs Bedroom · Bottom of Plan', floor: 'second', point: [74, 83], photos: [26, 47, 48, 64, 69], tentative: true },
-  { id: 'second-hall-bath', name: 'Upstairs Hall Bath', floor: 'second', point: [52, 40], photos: [29, 30], tentative: true },
+  { id: 'second-hall-bath', name: 'Upstairs Hall Bath', floor: 'second', point: [52, 40], photos: [29, 30, 85, 86], tentative: true },
   { id: 'second-side-bath', name: 'Upstairs Side Bath', floor: 'second', point: [92, 65], photos: [28, 43], tentative: true },
   { id: 'front', name: 'Front Exterior & Entry', floor: 'outside', photos: [1, 2, 3] },
-  { id: 'porch', name: 'Covered Back Porch', floor: 'outside', photos: [37, 38] },
+  { id: 'porch', name: 'Covered Back Porch', floor: 'outside', photos: [37, 38, 84] },
   { id: 'yard', name: 'Backyard', floor: 'outside', photos: [39, 40, 41] }
 ];
 
@@ -77,7 +77,18 @@ const photoNames = [
   'primary-closet-entry-mockup',
   'pantry-under-stairs-mockup',
   'pantry-appliance-shelves-mockup',
-  'pantry-main-shelves-mockup'
+  'pantry-main-shelves-mockup',
+  'bonus-room-seating-visit',
+  'bonus-room-window-and-storage-door-visit',
+  'bonus-room-wet-bar-visit',
+  'walk-out-storage-interior-visit',
+  'downstairs-side-bedroom-window-visit',
+  'kitchen-cabinet-beside-dishwasher-visit',
+  'kitchen-navy-island-and-stools-mockup',
+  'kitchen-cabinet-and-hood-mockup',
+  'covered-porch-slider-dog-door-mockup',
+  'upstairs-hall-bath-tub-visit',
+  'upstairs-hall-bath-doorway-visit'
 ];
 
 function photoPath(number) {
