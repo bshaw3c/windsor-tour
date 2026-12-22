@@ -1,0 +1,75 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Windsor Street • Aerial atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:22px auto;padding:0 14px;max-width:1280px;color:#142e35;background:#f3f3eb;font:15px/1.45 system-ui}h1{font:clamp(30px,4vw,48px) Georgia;margin:4px 0 12px}small,a{color:#06685c}small{font-weight:700;letter-spacing:2px}nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}select,button,summary{cursor:pointer;font:inherit;font-weight:600}select,button{padding:7px;border-radius:6px;border:1px solid #afc5be;background:white;color:inherit}button:hover{background:#c6eadf}#stage{position:relative;aspect-ratio:3/2;background:#223c45;overflow:hidden;border-radius:10px;touch-action:none;cursor:grab}#stage>img,svg{position:absolute;width:100%;height:100%;inset:0}#stage>img{pointer-events:none}#bar{position:absolute;top:0;height:100%;border-left:2px solid white;pointer-events:none}b.tag,#notice{position:absolute;padding:6px 12px;background:#092733e8;color:white;border-radius:5px;top:10px;left:10px;pointer-events:none}#notice{top:47%;left:50%;transform:translate(-50%,-50%);text-align:center;width:max-content;max-width:90%}#notice:empty{display:none}#right{left:auto;right:10px}#range{width:100%;accent-color:#067567;margin:12px 0}#detail{background:white;padding:14px;border-left:5px solid #058677;white-space:pre-line}#state{font-size:13px}details{margin:14px 0;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;text-align:left;border-bottom:1px solid #bbcbc5}tr:hover{background:#dbefe7}svg text{pointer-events:none;font:600 13px system-ui;fill:white;text-anchor:middle;paint-order:stroke;stroke:#10252e;stroke-width:3.5;stroke-linejoin:round}path:hover{fill:#fff4}input{accent-color:#007361}p{max-width:95ch}#stage svg{user-select:none}#stage img{user-select:none} @media(max-width:650px){body{font-size:13px}b.tag{font-size:10px}#stage{border-radius:3px}nav{gap:6px}}
+</style>
+<small>MURFREESBORO &nbsp; / &nbsp; TENNESSEE</small><h1>2106 Windsor Street</h1>
+<nav aria-label="Tour navigation"><a href="index.html">Back to home tour</a> · <a href="property-plots.html">Property plot drawings</a></nav>
+<nav><label>Left <select id="past"></select></label><label>Right <select id="now"></select></label><label><input type=checkbox id="compare" checked>Compare</label><label><input type=checkbox id="lines" checked>Lines</label><label><input type=checkbox id="labels" checked>Lots</label><label><input type=checkbox id="merge" checked>Rebuild Lot 4 before 2017</label></nav>
+<div id="stage"><img id="modern" alt=""><img id="historic" alt=""><svg id="overlay" viewBox="0 0 1200 800"></svg><div id="bar"></div><b id="left" class=tag></b><b id="right" class=tag></b><div id="notice">Locating Lot 4B in county GIS…</div></div>
+<input type=range aria-label="Aerial comparison divider" value=50 id="range">
+<nav><button id="plus">＋</button><button id="minus">−</button><button id="home">Recenter</button><button id="retry">Reload GIS</button> North ↑ · Drag the map to pan. Select a parcel to identify its outline.</nav>
+<div id="state"></div><div id="detail" aria-live="polite">Lot 4B is highlighted in gold.</div>
+<p><strong>Reading the comparison.</strong> Gold highlights 2106. Before 2017, the amber outline combines present-day 4A and 4B to approximate former Lot 4. Switch off reconstruction to see the current split over older photos. All other boundaries reflect current GIS records, even on historical imagery. The 2017 flight date relative to the split is unknown.</p>
+<p>Internet required for imagery and GIS. Archive years identify city layers. Boundaries may be offset from visible fences or structures. This is an assessment map, not a survey. </p>
+<footer><a href="https://maps.murfreesborotn.gov/image/rest/services/Orthos">City aerial archive</a> · <a href="https://services5.arcgis.com/A5C0MR9xfkxVRwat/ArcGIS/rest/services/Parcel_Data/FeatureServer/1">Rutherford County parcels</a> · <a href="https://rutherfordcountytn.gov/register-deeds">Recorded plats</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const api='https://services5.arcgis.com/A5C0MR9xfkxVRwat/ArcGIS/rest/services/Parcel_Data/FeatureServer/1/query?',years=[1995,2000,2004,...Array.from({length:20},(_,i)=>2006+i)]
+for(let id of ['past','now']){for(let y of years)$(id).add(new Option(y,y));$(id).value=id==='past'?2016:2025}
+let origin,cx,cy,adjacentParcelId,span=360,lots=[],generation=0,photos={},drag
+const focusParcelId = '090G-E-029.01-000'
+const center=f=>{let pts=f.geometry.rings.flat(),x=pts.map(i=>i[0]),y=pts.map(i=>i[1]);return [(Math.min(...x)+Math.max(...x))/2,(Math.min(...y)+Math.max(...y))/2]}
+async function query(opts){let r=await fetch(api+new URLSearchParams({f:'json',outFields:'ParcelID',returnGeometry:true,outSR:3857,...opts}),{signal:AbortSignal.timeout(20000)});let j=await r.json();if(!j.features)throw Error(j.error?.message||'Parcel data unavailable');return j.features.filter(f=>f.geometry?.rings?.length)}
+async function start(){let g=++generation;$('notice').textContent='Locating 2106 Windsor…'
+try {
+  const [focusLots, adjacentLots] = await Promise.all([
+    query({where: "ParcelID='" + focusParcelId + "'"}),
+    query({where: "UPPER(FormattedLocation) LIKE '2110 WINDSOR%'"}).catch(() => [])
+  ]);
+  const found = focusLots[0];
+  if (!found) throw Error('Lot 4B could not be located');
+  if (g !== generation) return;
+  adjacentParcelId = adjacentLots.length === 1 ? adjacentLots[0].attributes.ParcelID : undefined;
+  origin = center(found);
+  home();
+} catch {
+  if (g === generation) $('notice').textContent = 'County GIS could not load. Choose Reload GIS to try again.';
+}}
+function home(){if(!origin)return;[cx,cy]=origin;span=360;load()}
+async function load(){if(!origin)return;let g=++generation;lots=[];photos={};$('overlay').replaceChildren();$('notice').textContent='Loading aerials and boundaries…'
+let bbox=[cx-span/2,cy-span/3,cx+span/2,cy+span/3].join(',')
+for(let [id,sel] of [['modern','now'],['historic','past']]){let im=$(id);im.hidden=true;let y=$(sel).value;let src='https://maps.murfreesborotn.gov/image/rest/services/Orthos/Ortho_'+y+'/ImageServer/exportImage?'+new URLSearchParams({bbox,bboxSR:3857,imageSR:3857,size:'1800,1200',format:'jpg',f:'image',interpolation:'RSP_BilinearInterpolation'});let tmp=new Image();tmp.onload=()=>{if(g!==generation)return;im.src=src;photos[id]=true;paint()};tmp.onerror=()=>{if(g===generation){photos[id]=false;paint()}};tmp.src=src}
+try{let result=await query({geometry:bbox,geometryType:'esriGeometryEnvelope',inSR:3857,spatialRel:'esriSpatialRelIntersects'});if(g!==generation)return;lots=result;if(!lots.length)$('notice').textContent='No parcels returned. Recenter or reload GIS.';paint()}catch(e){if(g===generation){$('notice').textContent='Parcel request failed. Reload GIS.';$('state').textContent=e.message}}}
+function show(f) {
+  const id = f.attributes.ParcelID;
+  $('detail').textContent = id === focusParcelId ? 'Lot 4B · Tour property' :
+    id === adjacentParcelId ? 'Lot 4A · Adjacent parcel from the 2017 split' : 'Neighboring parcel';
+}
+function svg(tag,attrs,parent=$('overlay'),t=''){let el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let k in attrs)el.setAttribute(k,attrs[k]);el.textContent=t;parent.append(el);return el}
+const X=x=>600+(x-cx)*1200/span,Y=y=>400-(y-cy)*1200/span
+function paint(){let both=$('compare').checked,split=both?+$('range').value:0;for(let id of ['bar','left','range'])$(id).hidden=!both
+$('bar').style.left=split+'%';$('historic').style.clipPath='inset(0 '+(100-split)+'% 0 0)';$('historic').hidden=!both||!photos.historic;$('modern').hidden=!photos.modern;$('modern').style.clipPath='inset(0 0 0 '+split+'%)'
+for(let [side,id,sel] of [['left','historic','past'],['right','modern','now']])$(side).textContent=$(sel).value+(photos[id]===true?'':photos[id]===false?' unavailable':' loading…')
+if(!lots.length)return;$('notice').textContent='';$('state').textContent=lots.length+' intersecting parcels • City of Murfreesboro aerials / Rutherford County GIS'+(photos.modern===false||both&&photos.historic===false?' • Missing imagery is shown as a solid background. Try another year.':'')
+let root=$('overlay');root.replaceChildren();let defs=svg('defs',{}),filter=svg('filter',{id:'outline',x:'-15%',y:'-15%',width:'130%',height:'130%'},defs)
+svg('feMorphology',{in:'SourceAlpha',operator:'dilate',radius:3,result:'wide'},filter);svg('feMorphology',{in:'SourceAlpha',operator:'erode',radius:1,result:'thin'},filter);svg('feComposite',{in:'wide',in2:'thin',operator:'out',result:'edge'},filter);svg('feFlood',{'flood-color':'#ffcb55'},filter);svg('feComposite',{in2:'edge',operator:'in'},filter)
+let group=lots.filter(f=>[focusParcelId,adjacentParcelId].includes(f.attributes.ParcelID)),path=f=>f.geometry.rings.map(r=>'M'+r.map(([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2)).join('L')+'Z').join('')
+for(let [id,x,w,year] of [['past',0,12*split,+$('past').value],['now',12*split,1200-12*split,+$('now').value]]){if(!w)continue
+let clip=svg('clipPath',{id:'clip'+id},defs);svg('rect',{x,y:0,width:w,height:800},clip);let layer=svg('g',{'clip-path':'url(#clip'+id+')'}),old=$('merge').checked&&year<2017&&group.length===2,txt=[]
+for(let f of lots){let id=f.attributes.ParcelID,focus=id===focusParcelId;if(old&&group.includes(f))continue
+let e=svg('path',{d:path(f),stroke:$('lines').checked?(focus?'#ffcd53':'#b4fff5'):'none','stroke-width':focus?4:1.7,fill:focus&&$('lines').checked?'#ffce4926':'transparent','fill-rule':'evenodd'},layer);e.onclick=()=>show(f)
+if (focus || id === adjacentParcelId) {
+  const [u,v] = center(f);
+  txt.push([X(u),Y(v),[focus ? 'Lot 4B' : 'Lot 4A']]);
+}}
+if(old){let g=svg('g',{filter:$('lines').checked?'url(#outline)':'none'},layer);for(let f of group){let e=svg('path',{d:path(f),fill:$('lines').checked?'white':'transparent',stroke:$('lines').checked?'white':'none','stroke-width':1.5},g);e.onclick=()=>$('detail').textContent='Former Lot 4 · Reconstructed from the two current lots.'}
+let [u,v]=center({geometry:{rings:group.flatMap(f=>f.geometry.rings)}});txt.push([X(u),Y(v),['Former Lot 4','Before the split']])}
+for(let [u,v,title] of txt){let lines=$('labels').checked?title:[];lines.forEach((s,i)=>{let e=svg('text',{x:u,y:v+16*(i-(lines.length-1)/2)+5},layer,s);if(s.length>15){e.setAttribute('textLength',106);e.setAttribute('lengthAdjust','spacingAndGlyphs')}})}
+}}
+for(let id of ['range','compare','labels','lines','merge'])$(id).oninput=paint
+for(let id of ['past','now'])$(id).onchange=load
+$('home').onclick=home;$('retry').onclick=start;$('plus').onclick=()=>{span=Math.max(75,span/1.45);load()};$('minus').onclick=()=>{span=Math.min(650,span*1.45);load()}
+$('stage').onpointerdown=e=>{drag=[e.clientX,e.clientY,e.target];e.target.setPointerCapture(e.pointerId)}
+$('stage').onpointerup=e=>{if(!drag||!origin)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=null;if(Math.hypot(dx,dy)>7){let k=span/$('stage').clientWidth;cx-=dx*k;cy+=dy*k;load()}}
+start()
+</script></html>
